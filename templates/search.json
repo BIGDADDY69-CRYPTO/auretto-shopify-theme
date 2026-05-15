@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "header": {
+      "type": "rich-text",
+      "settings": { "alignment": "center" },
+      "blocks": {
+        "h": { "type": "heading", "settings": { "text": "Buscar" } }
+      },
+      "block_order": ["h"]
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {}
+    }
+  },
+  "order": ["header", "main"]
+}

@@ -1,0 +1,27 @@
+<section class="page">
+  <div class="container container--narrow">
+    <h1 class="page__title">Iniciar sesion</h1>
+    {% form 'customer_login', class: 'customer-form' %}
+      {{ form.errors | default_errors }}
+      <div class="form-row">
+        <label for="CustomerEmail">Email</label>
+        <input type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" required>
+      </div>
+      <div class="form-row">
+        <label for="CustomerPassword">Contrasena</label>
+        <input type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Ingresar</button>
+      <p style="text-align:center;margin-top:1rem;">
+        <a href="{{ routes.account_register_url }}">Crear cuenta</a>
+      </p>
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Login",
+  "settings": []
+}
+{% endschema %}

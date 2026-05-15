@@ -1,0 +1,90 @@
+<section class="recipes" style="background-image: url('{{ 'pattern-pistachio-nuts.jpg' | asset_url }}'); background-size: 500px; background-repeat: repeat; background-color: rgba(251,245,234,0.93); background-blend-mode: lighten;" data-reveal>
+  <div class="container">
+    <div class="recipes__head">
+      <div>
+        {% if section.settings.eyebrow != blank %}
+          <p class="section__eyebrow">{{ section.settings.eyebrow }}</p>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h2 class="section__heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+      </div>
+      {% if section.settings.view_all_text != blank %}
+        <a href="{{ section.settings.view_all_link | default: '/blogs/recetas' }}" class="recipes__view-all">{{ section.settings.view_all_text }} →</a>
+      {% endif %}
+    </div>
+
+    <div class="recipes__tabs">
+      {% for block in section.blocks %}
+        {% if block.type == 'tab' %}
+          <button class="recipes__tab {% if forloop.first %}is-active{% endif %}" data-tab="{{ block.settings.tag | handleize }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</button>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="recipes__grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'recipe' %}
+          <article class="recipe-card" data-tags="{{ block.settings.category | handleize }}" {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.link | default: '#' }}" class="recipe-card__link">
+              <div class="recipe-card__media">
+                {%- if block.settings.image != blank -%}
+                  <img src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.title }}" loading="lazy" width="600" height="450">
+                {%- else -%}
+                  <img src="{{ block.settings.fallback_image | default: 'recipe-tostadas.jpg' | asset_url }}" alt="{{ block.settings.title }}" loading="lazy" width="600" height="450">
+                {%- endif -%}
+                <span class="recipe-card__tag">{{ block.settings.category | upcase }}</span>
+              </div>
+              <div class="recipe-card__body">
+                <h3 class="recipe-card__title">{{ block.settings.title }}</h3>
+                <div class="recipe-card__meta">
+                  <span>⏱ {{ block.settings.time }}</span>
+                  <span>· {{ block.settings.difficulty }}</span>
+                </div>
+                <span class="recipe-card__download">↓ Descargar receta</span>
+              </div>
+            </a>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Recetas",
+  "tag": "section",
+  "class": "section-recipes",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "INSPIRACION" },
+    { "type": "text", "id": "heading", "label": "Titulo", "default": "Recetas con Auretto" },
+    { "type": "text", "id": "view_all_text", "label": "Texto 'Ver todas'", "default": "VER TODAS" },
+    { "type": "url", "id": "view_all_link", "label": "Link 'Ver todas'" }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Todas" },
+        { "type": "text", "id": "tag", "label": "Tag", "default": "todas" }
+      ]
+    },
+    {
+      "type": "recipe",
+      "name": "Receta",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagen" },
+        { "type": "text", "id": "fallback_image", "label": "Fallback asset name", "default": "recipe-tostadas.jpg" },
+        { "type": "text", "id": "category", "label": "Categoria", "default": "Desayunos" },
+        { "type": "text", "id": "title", "label": "Titulo", "default": "Tostadas premium con Auretto Pistacho y frutas" },
+        { "type": "text", "id": "time", "label": "Tiempo", "default": "10-15 min" },
+        { "type": "text", "id": "difficulty", "label": "Dificultad", "default": "Facil" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 20
+}
+{% endschema %}

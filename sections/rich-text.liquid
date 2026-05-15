@@ -1,0 +1,53 @@
+<section class="rich-text">
+  <div class="container rich-text__container" style="text-align:{{ section.settings.alignment | default: 'center' }};">
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'eyebrow' %}
+          <p class="section__eyebrow" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+        {% when 'heading' %}
+          <h2 class="section__heading" {{ block.shopify_attributes }}>{{ block.settings.text }}</h2>
+        {% when 'text' %}
+          <div class="rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+        {% when 'button' %}
+          <p {{ block.shopify_attributes }}>
+            <a class="btn btn--primary" href="{{ block.settings.link }}">{{ block.settings.text }}</a>
+          </p>
+      {% endcase %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rich text",
+  "tag": "section",
+  "class": "section-rich-text",
+  "settings": [
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alineacion",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centrado" },
+        { "value": "right", "label": "Derecha" }
+      ],
+      "default": "center"
+    }
+  ],
+  "blocks": [
+    { "type": "eyebrow", "name": "Eyebrow", "settings": [{ "type": "text", "id": "text", "label": "Texto" }] },
+    { "type": "heading", "name": "Titulo", "settings": [{ "type": "text", "id": "text", "label": "Texto" }] },
+    { "type": "text", "name": "Texto", "settings": [{ "type": "richtext", "id": "text", "label": "Texto" }] },
+    {
+      "type": "button",
+      "name": "Boton",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Texto" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Rich text" }]
+}
+{% endschema %}

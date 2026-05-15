@@ -1,0 +1,63 @@
+<header class="site-header" role="banner">
+  <div class="site-header__inner container">
+    <a class="site-header__logo" href="{{ routes.root_url }}">
+      {% if section.settings.logo != blank %}
+        <img src="{{ section.settings.logo | image_url: width: 320 }}" alt="{{ shop.name }}" width="160" height="64" loading="eager">
+      {% else %}
+        <img src="{{ 'logo-auretto.png' | asset_url }}" alt="{{ shop.name }}" class="site-header__logo-img" width="64" height="64" loading="eager">
+        <span class="site-header__wordmark">{{ section.settings.wordmark | default: 'AURETTO' }}</span>
+      {% endif %}
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      {%- assign menu = linklists[section.settings.menu] -%}
+      <ul class="site-nav__list">
+        {% for link in menu.links %}
+          <li class="site-nav__item {% if link.links.size > 0 %}has-submenu{% endif %}">
+            <a class="site-nav__link" href="{{ link.url }}">
+              {{ link.title | upcase }}
+              {% if link.links.size > 0 %} <span class="caret" aria-hidden="true">⌄</span>{% endif %}
+            </a>
+            {% if link.links.size > 0 %}
+              <ul class="site-nav__submenu">
+                {% for sublink in link.links %}
+                  <li><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="icon-btn" href="{{ routes.search_url }}" aria-label="Buscar">
+        {% render 'icon-search' %}
+      </a>
+      <a class="icon-btn" href="{{ routes.account_url }}" aria-label="Cuenta">
+        {% render 'icon-account' %}
+      </a>
+      <a class="icon-btn icon-btn--cart" href="{{ routes.cart_url }}" aria-label="Carrito">
+        {% render 'icon-cart' %}
+        {% if cart.item_count > 0 %}
+          <span class="cart-count" data-cart-count>{{ cart.item_count }}</span>
+        {% else %}
+          <span class="cart-count" data-cart-count hidden>0</span>
+        {% endif %}
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "section",
+  "class": "section-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo (deja vacio para usar logo-auretto.png + wordmark)" },
+    { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "AURETTO" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

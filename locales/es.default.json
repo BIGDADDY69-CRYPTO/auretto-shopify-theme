@@ -1,0 +1,27 @@
+{
+  "general": {
+    "search": { "search": "Buscar" },
+    "meta": {
+      "tags": "Etiquetadas con \"{{ tags }}\"",
+      "page": "Pagina {{ page }}"
+    },
+    "breadcrumb": { "home": "Inicio" }
+  },
+  "accessibility": { "skip_to_text": "Saltar al contenido" },
+  "sections": { "cart": { "title": "Carrito" } },
+  "customer": { "account": { "title": "Cuenta" } },
+  "products": { "product": { "add_to_cart": "Agregar al carrito" } },
+  "cart": {
+    "title": "Tu carrito",
+    "empty": "Tu carrito esta vacio.",
+    "summary": "Resumen del pedido",
+    "checkout": "Comprar ahora",
+    "continue_shopping": "Continuar comprando"
+  },
+  "collection": { "empty": "No hay productos en esta coleccion todavia." },
+  "newsletter": {
+    "email_placeholder": "tu@email.com",
+    "success": "Gracias! Estas suscripto.",
+    "subscribe": "Suscribirme"
+  }
+}

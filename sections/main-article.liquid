@@ -1,0 +1,33 @@
+<article class="article">
+  <div class="container container--narrow">
+    {% if article.image and section.settings.show_image %}
+      <div class="article__hero">
+        <img src="{{ article.image | image_url: width: 1600 }}" alt="{{ article.image.alt | default: article.title }}" loading="eager" width="1200" height="600">
+      </div>
+    {% endif %}
+
+    <header class="article__header">
+      <p class="article__meta">{{ article.published_at | date: '%d/%m/%Y' }} {% if article.tags.size > 0 %}· {{ article.tags | join: ' · ' }}{% endif %}</p>
+      <h1 class="article__title">{{ article.title }}</h1>
+    </header>
+
+    <div class="article__content rte">
+      {{ article.content }}
+    </div>
+
+    <footer class="article__footer">
+      <a href="{{ blog.url }}" class="btn btn--link">← Volver al blog</a>
+    </footer>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "section",
+  "class": "section-main-article",
+  "settings": [
+    { "type": "checkbox", "id": "show_image", "label": "Mostrar imagen destacada", "default": true }
+  ]
+}
+{% endschema %}

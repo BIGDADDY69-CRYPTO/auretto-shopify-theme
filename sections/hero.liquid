@@ -1,0 +1,72 @@
+{%- if section.settings.bg_image != blank -%}
+  {%- assign hero_bg_url = section.settings.bg_image | image_url: width: 1800 -%}
+{%- else -%}
+  {%- assign hero_bg_url = 'hero-pistacho.jpg' | asset_url -%}
+{%- endif -%}
+<section
+  class="hero"
+  style="
+    background-image: linear-gradient(to right, rgba(251,245,234,0.92) 0%, rgba(251,245,234,0.55) 45%, rgba(251,245,234,0.15) 100%), url('{{ hero_bg_url }}');
+    background-size: cover;
+    background-position: {{ section.settings.bg_position | default: 'center right' }};
+  "
+>
+  <div class="container hero__container">
+    <div class="hero__content">
+      {% if section.settings.eyebrow != blank %}
+        <p class="hero__eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+      <h1 class="hero__title">
+        {{ section.settings.title_pre }}
+        {% if section.settings.title_script != blank %}
+          <em class="hero__title-script">{{ section.settings.title_script }}</em>
+        {% endif %}
+        {{ section.settings.title_post }}
+      </h1>
+      {% if section.settings.subtitle != blank %}
+        <p class="hero__subtitle">{{ section.settings.subtitle }}</p>
+      {% endif %}
+      <div class="hero__ctas">
+        {% if section.settings.cta_primary_text != blank %}
+          <a class="btn btn--primary btn--lg" href="{{ section.settings.cta_primary_link }}">
+            {{ section.settings.cta_primary_text }} <span aria-hidden="true">→</span>
+          </a>
+        {% endif %}
+        {% if section.settings.cta_secondary_text != blank %}
+          <a class="btn btn--link" href="{{ section.settings.cta_secondary_link }}">
+            {{ section.settings.cta_secondary_text }}
+          </a>
+        {% endif %}
+      </div>
+      {% if section.settings.show_stars %}
+        <div class="hero__rating">
+          <span class="hero__stars" aria-hidden="true">★ ★ ★ ★ ★</span>
+          <span class="hero__rating-text">{{ section.settings.rating_text }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "section-hero",
+  "settings": [
+    { "type": "image_picker", "id": "bg_image", "label": "Imagen de fondo (override)" },
+    { "type": "text", "id": "bg_position", "label": "Posicion fondo", "default": "center right" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "PASTA DI PISTACCHIO · DESDE MAR DEL PLATA" },
+    { "type": "text", "id": "title_pre", "label": "Titulo (antes)", "default": "Autentico" },
+    { "type": "text", "id": "title_script", "label": "Titulo (script italic)", "default": "sapore" },
+    { "type": "text", "id": "title_post", "label": "Titulo (despues)", "default": "italiano" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitulo", "default": "Crema artesanal de textura sedosa. Hecha para quienes buscan algo extraordinario en cada receta." },
+    { "type": "text", "id": "cta_primary_text", "label": "CTA primaria", "default": "Descubrir la coleccion" },
+    { "type": "url", "id": "cta_primary_link", "label": "Link CTA primaria" },
+    { "type": "text", "id": "cta_secondary_text", "label": "CTA secundaria", "default": "Explorar recetas" },
+    { "type": "url", "id": "cta_secondary_link", "label": "Link CTA secundaria" },
+    { "type": "checkbox", "id": "show_stars", "label": "Mostrar estrellas", "default": true },
+    { "type": "text", "id": "rating_text", "label": "Texto de rating", "default": "100% NATURAL" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+<section class="page">
+  <div class="container">
+    <h1 class="page__title">Mis direcciones</h1>
+
+    <p><a href="{{ routes.account_url }}" class="btn btn--link">← Volver a mi cuenta</a></p>
+
+    {% paginate customer.addresses by 10 %}
+      <div style="display:grid; gap:1.5rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top:1.5rem;">
+        {% for address in customer.addresses %}
+          <div style="background:white; padding:1.5rem; border-radius:var(--radius-lg);">
+            {% if address == customer.default_address %}
+              <p style="font-size:0.78rem; color:var(--color-caramelo); margin:0 0 0.5rem;">DIRECCION PRINCIPAL</p>
+            {% endif %}
+            <p>{{ address | format_address }}</p>
+            <p style="margin-top:1rem;">
+              <a href="#" onclick="document.getElementById('edit-{{ address.id }}').style.display='block';return false;" class="btn btn--link">Editar</a>
+              ·
+              {{ 'Eliminar' | customer_address_delete_link: address }}
+            </p>
+            <div id="edit-{{ address.id }}" style="display:none; margin-top:1rem;">
+              {% form 'customer_address', address %}
+                {{ form.errors | default_errors }}
+                <label>Nombre <input type="text" name="address[first_name]" value="{{ address.first_name }}"></label>
+                <label>Apellido <input type="text" name="address[last_name]" value="{{ address.last_name }}"></label>
+                <label>Direccion <input type="text" name="address[address1]" value="{{ address.address1 }}"></label>
+                <label>Ciudad <input type="text" name="address[city]" value="{{ address.city }}"></label>
+                <label>CP <input type="text" name="address[zip]" value="{{ address.zip }}"></label>
+                <label>Pais <input type="text" name="address[country]" value="{{ address.country }}"></label>
+                <button type="submit" class="btn btn--primary">Guardar</button>
+              {% endform %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <h2 style="margin-top:2.5rem;">Agregar direccion</h2>
+      {% form 'customer_address', customer.new_address %}
+        {{ form.errors | default_errors }}
+        <div style="display:grid; gap:1rem; grid-template-columns: 1fr 1fr;">
+          <label>Nombre <input type="text" name="address[first_name]"></label>
+          <label>Apellido <input type="text" name="address[last_name]"></label>
+        </div>
+        <label>Direccion <input type="text" name="address[address1]" required></label>
+        <div style="display:grid; gap:1rem; grid-template-columns: 1fr 1fr;">
+          <label>Ciudad <input type="text" name="address[city]" required></label>
+          <label>CP <input type="text" name="address[zip]" required></label>
+        </div>
+        <label>Pais <input type="text" name="address[country]" required value="Argentina"></label>
+        <label>Provincia <input type="text" name="address[province]"></label>
+        <label>Telefono <input type="tel" name="address[phone]"></label>
+        <button type="submit" class="btn btn--primary">Agregar</button>
+      {% endform %}
+
+      {{ paginate | default_pagination }}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "addresses", "settings": [] }
+{% endschema %}

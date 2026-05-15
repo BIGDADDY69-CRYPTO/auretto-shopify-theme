@@ -1,0 +1,87 @@
+<section class="cart-page">
+  <div class="container">
+    <h1 class="cart-page__title">{{ 'cart.title' | t: default: 'Tu carrito' }}</h1>
+
+    {% if cart.item_count > 0 %}
+      <form action="{{ routes.cart_url }}" method="post" class="cart-form">
+        <div class="cart-form__items">
+          {% for item in cart.items %}
+            <div class="cart-item" data-line="{{ forloop.index }}">
+              <a href="{{ item.url }}" class="cart-item__image">
+                {% if item.image %}
+                  <img src="{{ item.image | image_url: width: 240 }}" alt="{{ item.title | escape }}" width="120" height="120" loading="lazy">
+                {% endif %}
+              </a>
+              <div class="cart-item__details">
+                <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
+                {% unless item.product.has_only_default_variant %}
+                  <p class="cart-item__variant">{{ item.variant.title }}</p>
+                {% endunless %}
+                <p class="cart-item__price">{{ item.final_price | money }}</p>
+              </div>
+              <div class="cart-item__quantity">
+                <label for="updates_{{ item.key }}" class="visually-hidden">Cantidad</label>
+                <input
+                  type="number"
+                  id="updates_{{ item.key }}"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  data-quantity-input
+                  data-key="{{ item.key }}"
+                >
+              </div>
+              <a href="{{ item.url_to_remove }}" class="cart-item__remove" aria-label="Quitar {{ item.product.title }}">×</a>
+              <div class="cart-item__line-price">{{ item.final_line_price | money }}</div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <aside class="cart-summary">
+          <h2 class="cart-summary__title">{{ 'cart.summary' | t: default: 'Resumen del pedido' }}</h2>
+
+          <dl class="cart-summary__list">
+            <div>
+              <dt>Subtotal</dt>
+              <dd>{{ cart.items_subtotal_price | money }}</dd>
+            </div>
+            <div>
+              <dt>Envio</dt>
+              <dd>Calculado en checkout</dd>
+            </div>
+            <div class="cart-summary__total">
+              <dt>Total estimado</dt>
+              <dd>{{ cart.total_price | money }}</dd>
+            </div>
+          </dl>
+
+          <button type="submit" name="checkout" class="btn btn--primary btn--block">
+            {{ 'cart.checkout' | t: default: 'Comprar ahora' }} →
+          </button>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn--link btn--block">
+            {{ 'cart.continue_shopping' | t: default: 'Continuar comprando' }}
+          </a>
+
+          <ul class="cart-summary__assurances">
+            <li>Compra 100% segura</li>
+            <li>Envio gratis desde $80.000</li>
+          </ul>
+        </aside>
+      </form>
+    {% else %}
+      <div class="cart-empty">
+        <p>{{ 'cart.empty' | t: default: 'Tu carrito esta vacio.' }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">Ir a la tienda</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "section",
+  "class": "section-main-cart",
+  "settings": []
+}
+{% endschema %}

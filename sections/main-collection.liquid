@@ -1,0 +1,37 @@
+<section class="collection-page">
+  <div class="container">
+    <header class="collection-page__header">
+      <h1 class="collection-page__title">{{ collection.title }}</h1>
+      {% if collection.description != blank %}
+        <div class="collection-page__description rte">{{ collection.description }}</div>
+      {% endif %}
+    </header>
+
+    <div class="product-grid">
+      {% paginate collection.products by 12 %}
+        {% for product in collection.products %}
+          {% render 'product-card', product: product %}
+        {% else %}
+          <p>{{ 'collection.empty' | t: default: 'No hay productos en esta coleccion todavia.' }}</p>
+        {% endfor %}
+
+        {% if paginate.pages > 1 %}
+          <nav class="pagination" aria-label="Paginacion">
+            {{ paginate | default_pagination }}
+          </nav>
+        {% endif %}
+      {% endpaginate %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "label": "Productos por pagina", "min": 8, "max": 48, "step": 4, "default": 12 }
+  ]
+}
+{% endschema %}

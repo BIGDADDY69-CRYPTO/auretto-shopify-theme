@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gift Card | {{ shop.name }}</title>
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    <style>
+      body { background: var(--color-bg, #FBF5EA); min-height: 100vh; }
+      .gift-card { max-width: 540px; margin: 4rem auto; padding: 2.5rem; background: white; border-radius: 1rem; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+      .gift-card__code { font-family: ui-monospace, monospace; font-size: 1.4rem; letter-spacing: 0.15em; padding: 1rem; background: var(--color-marfil, #FBF5EA); border-radius: 0.5rem; word-break: break-all; margin: 1.5rem 0; }
+      .gift-card__amount { font-family: var(--font-heading, Georgia); font-size: 3rem; color: var(--color-cacao, #7E4128); margin: 1rem 0; }
+    </style>
+  </head>
+  <body>
+    <main class="gift-card">
+      <h1>Tarjeta de regalo</h1>
+      <p>Te enviaron una gift card de <strong>{{ shop.name }}</strong>.</p>
+      <p class="gift-card__amount">{{ gift_card.initial_value | money }}</p>
+      <p>Balance actual: <strong>{{ gift_card.balance | money }}</strong></p>
+      <p>Codigo:</p>
+      <p class="gift-card__code">{{ gift_card.code | format_code }}</p>
+      <a href="{{ shop.url }}" class="btn btn--primary">Ir a la tienda</a>
+    </main>
+  </body>
+</html>

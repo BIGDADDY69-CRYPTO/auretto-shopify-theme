@@ -1,0 +1,17 @@
+{%- comment -%}
+  Render de precio con compare_at, descuento y "x2/x3" combos via metafields.
+  Uso: {% render 'price', product: product %}
+{%- endcomment -%}
+
+{%- assign variant = product.selected_or_first_available_variant -%}
+
+<div class="price{% if variant.compare_at_price > variant.price %} price--on-sale{% endif %}">
+  {%- if variant.compare_at_price > variant.price -%}
+    <span class="price__compare"><s>{{ variant.compare_at_price | money }}</s></span>
+    <span class="price__current">{{ variant.price | money }}</span>
+    {%- assign discount = variant.compare_at_price | minus: variant.price -%}
+    <span class="price__savings">Ahorras {{ discount | money }}</span>
+  {%- else -%}
+    <span class="price__current">{{ variant.price | money }}</span>
+  {%- endif -%}
+</div>

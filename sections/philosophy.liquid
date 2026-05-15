@@ -1,0 +1,59 @@
+<section class="philosophy" style="background-image: url('{{ 'pattern-pistachio-nuts.jpg' | asset_url }}'); background-size: 500px; background-repeat: repeat; background-color: rgba(251,245,234,0.93); background-blend-mode: lighten;" data-reveal>
+  <div class="container philosophy__grid">
+    <div class="philosophy__content">
+      {% if section.settings.eyebrow != blank %}
+        <p class="section__eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="section__heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.subtext != blank %}
+        <p class="philosophy__subtext">{{ section.settings.subtext }}</p>
+      {% endif %}
+
+      <div class="philosophy__features">
+        {% for block in section.blocks %}
+          <article class="philosophy-card" {{ block.shopify_attributes }}>
+            <span class="philosophy-card__icon" aria-hidden="true">{{ block.settings.icon }}</span>
+            <h3 class="philosophy-card__title">{{ block.settings.title }}</h3>
+            <p class="philosophy-card__desc">{{ block.settings.desc }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="philosophy__media" data-reveal>
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 1200 }}" alt="{{ section.settings.heading }}" loading="lazy" width="900" height="900">
+      {%- else -%}
+        <img src="{{ 'philosophy-hero.jpg' | asset_url }}" alt="{{ section.settings.heading }}" loading="lazy" width="900" height="900">
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Filosofia",
+  "tag": "section",
+  "class": "section-philosophy",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Imagen (override)" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "NUESTRA FILOSOFIA" },
+    { "type": "text", "id": "heading", "label": "Titulo", "default": "Los buenos detalles" },
+    { "type": "textarea", "id": "subtext", "label": "Subtexto", "default": "Cada frasco de Auretto es el resultado de una busqueda obsesiva por el equilibrio perfecto entre cremosidad, intensidad y calidad de ingredientes." }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icono", "default": "✦" },
+        { "type": "text", "id": "title", "label": "Titulo", "default": "Pistacho puro" },
+        { "type": "textarea", "id": "desc", "label": "Descripcion", "default": "Sabor intenso sin rellenos artificiales ni sustitutos." }
+      ]
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

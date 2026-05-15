@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "header": {
+      "type": "rich-text",
+      "settings": { "alignment": "center" },
+      "blocks": {
+        "h": { "type": "heading", "settings": { "text": "Colecciones" } }
+      },
+      "block_order": ["h"]
+    },
+    "main": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Todas las colecciones",
+        "products_to_show": 12,
+        "show_view_all": false
+      }
+    }
+  },
+  "order": ["header", "main"]
+}

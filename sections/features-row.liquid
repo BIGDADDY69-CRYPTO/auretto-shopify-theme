@@ -1,0 +1,32 @@
+<section class="features-row">
+  <div class="container features-row__inner">
+    {% for block in section.blocks %}
+      <div class="feature" {{ block.shopify_attributes }}>
+        {% if block.settings.icon != blank %}
+          <span class="feature__icon" aria-hidden="true">{{ block.settings.icon }}</span>
+        {% endif %}
+        <span class="feature__text">{{ block.settings.text }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Features row",
+  "tag": "section",
+  "class": "section-features-row",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icono (emoji o texto)", "default": "✓" },
+        { "type": "text", "id": "text", "label": "Texto", "default": "100% Natural" }
+      ]
+    }
+  ],
+  "max_blocks": 6
+}
+{% endschema %}

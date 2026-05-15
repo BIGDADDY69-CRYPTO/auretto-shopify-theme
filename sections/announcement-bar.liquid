@@ -1,0 +1,35 @@
+<div class="announcement-bar" style="background:{{ section.settings.bg | default: 'var(--color-chocolate)' }}; color:{{ section.settings.color | default: 'var(--color-marfil)' }};">
+  <div class="announcement-bar__track" data-marquee>
+    {% for block in section.blocks %}
+      {% for i in (1..2) %}
+        <span class="announcement-bar__item" {{ block.shopify_attributes }}>
+          {{ block.settings.text }}
+        </span>
+        <span class="announcement-bar__sep" aria-hidden="true">{{ section.settings.separator | default: '✦' }}</span>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "tag": "section",
+  "class": "section-announcement",
+  "settings": [
+    { "type": "color", "id": "bg", "label": "Fondo", "default": "#624229" },
+    { "type": "color", "id": "color", "label": "Texto", "default": "#FBF5EA" },
+    { "type": "text", "id": "separator", "label": "Separador", "default": "✦" }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Anuncio",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Texto", "default": "Envio gratis a partir de $75.000" }
+      ]
+    }
+  ],
+  "max_blocks": 6
+}
+{% endschema %}

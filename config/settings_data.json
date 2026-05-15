@@ -1,0 +1,26 @@
+{
+  "current": {
+    "color_marfil":    "#FBF5EA",
+    "color_arena":     "#E8CCAA",
+    "color_caramelo":  "#C29671",
+    "color_avellana":  "#9B6839",
+    "color_cacao":     "#7E4128",
+    "color_chocolate": "#624229",
+    "footer_wordmark": "Auretto",
+    "footer_tagline":  "Cremas de pistacho premium para tus mejores recetas.",
+    "instagram_url":   "https://instagram.com/auretto",
+    "tiktok_url":      "https://tiktok.com/@auretto",
+    "type_header_font": "cormorant_garamond_n4",
+    "type_body_font":   "inter_n4"
+  },
+  "presets": {
+    "Auretto": {
+      "color_marfil":    "#FBF5EA",
+      "color_arena":     "#E8CCAA",
+      "color_caramelo":  "#C29671",
+      "color_avellana":  "#9B6839",
+      "color_cacao":     "#7E4128",
+      "color_chocolate": "#624229"
+    }
+  }
+}

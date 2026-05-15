@@ -1,0 +1,59 @@
+<section
+  class="three-ways"
+  style="background-image: url('{{ 'pattern-pistachio.jpg' | asset_url }}'); background-size: 500px; background-repeat: repeat; background-color: rgba(251,245,234,0.92); background-blend-mode: lighten;"
+  data-reveal
+>
+  <div class="container">
+    {% if section.settings.eyebrow != blank %}
+      <p class="section__eyebrow section__eyebrow--center">{{ section.settings.eyebrow }}</p>
+    {% endif %}
+    {% if section.settings.heading != blank %}
+      <h2 class="section__heading section__heading--center">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    <div class="three-ways__grid">
+      {% for block in section.blocks %}
+        <article class="three-card" data-reveal data-delay="{{ forloop.index0 | times: 120 }}" {{ block.shopify_attributes }}>
+          <div class="three-card__media">
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.title }}" loading="lazy" width="700" height="500">
+            {%- else -%}
+              <img src="{{ block.settings.fallback_image | default: 'howto-untar.jpg' | asset_url }}" alt="{{ block.settings.title }}" loading="lazy" width="700" height="500">
+            {%- endif -%}
+          </div>
+          <div class="three-card__body">
+            <span class="three-card__number">{{ block.settings.number }}</span>
+            <h3 class="three-card__title">{{ block.settings.title }}</h3>
+            <p class="three-card__subtitle">{{ block.settings.subtitle }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Tres formas",
+  "tag": "section",
+  "class": "section-three-ways",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "VERSATILIDAD" },
+    { "type": "text", "id": "heading", "label": "Titulo", "default": "Tres formas de disfrutarla" }
+  ],
+  "blocks": [
+    {
+      "type": "way",
+      "name": "Forma",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagen" },
+        { "type": "text", "id": "fallback_image", "label": "Fallback asset name", "default": "howto-untar.jpg" },
+        { "type": "text", "id": "number", "label": "Numero", "default": "01" },
+        { "type": "text", "id": "title", "label": "Titulo", "default": "Untar" },
+        { "type": "text", "id": "subtitle", "label": "Subtitulo", "default": "Tostadas, pancakes y waffles" }
+      ]
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": { "alignment": "center" },
+      "blocks": {
+        "eyebrow": { "type": "eyebrow", "settings": { "text": "ERROR 404" } },
+        "heading": { "type": "heading", "settings": { "text": "Pagina no encontrada" } },
+        "text": { "type": "text", "settings": { "text": "<p>Lo que buscas no existe o fue movido. Volve al inicio.</p>" } },
+        "button": { "type": "button", "settings": { "text": "Ir al inicio", "link": "/" } }
+      },
+      "block_order": ["eyebrow", "heading", "text", "button"]
+    }
+  },
+  "order": ["main"]
+}

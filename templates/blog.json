@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "header": {
+      "type": "rich-text",
+      "settings": { "alignment": "center" },
+      "blocks": {
+        "h": { "type": "heading", "settings": { "text": "Recetas" } },
+        "t": { "type": "text", "settings": { "text": "<p>Inspiracion para tu mesa. Recetas dulces y saladas con Auretto.</p>" } }
+      },
+      "block_order": ["h", "t"]
+    },
+    "main": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "",
+        "posts_to_show": 12,
+        "show_view_all": false
+      }
+    }
+  },
+  "order": ["header", "main"]
+}

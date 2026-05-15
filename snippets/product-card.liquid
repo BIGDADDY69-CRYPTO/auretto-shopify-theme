@@ -1,0 +1,46 @@
+{%- comment -%}
+  Tarjeta de producto reutilizable.
+  Uso: {% render 'product-card', product: product %}
+{%- endcomment -%}
+
+{% if product == blank %}
+  <article class="product-card product-card--placeholder">
+    {{ 'product-1' | placeholder_svg_tag: 'product-card__image' }}
+    <h3 class="product-card__title">Producto de ejemplo</h3>
+    <p class="product-card__price">$19.900</p>
+  </article>
+{% else %}
+  <article class="product-card">
+    <a href="{{ product.url | within: collection }}" class="product-card__link">
+      <div class="product-card__media">
+        {% if product.featured_media %}
+          <img
+            src="{{ product.featured_media | image_url: width: 600 }}"
+            alt="{{ product.featured_media.alt | default: product.title }}"
+            width="300"
+            height="300"
+            loading="lazy"
+          >
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag: 'product-card__image' }}
+        {% endif %}
+
+        {% if product.tags contains 'mas-vendido' %}
+          <span class="product-card__badge">Mas vendido</span>
+        {% endif %}
+      </div>
+
+      <h3 class="product-card__title">{{ product.title }}</h3>
+      {% render 'price', product: product %}
+    </a>
+
+    {% if product.available %}
+      <form action="{{ routes.cart_add_url }}" method="post" class="product-card__form">
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button type="submit" class="btn btn--outline btn--sm">Agregar</button>
+      </form>
+    {% else %}
+      <span class="product-card__sold-out">Agotado</span>
+    {% endif %}
+  </article>
+{% endif %}

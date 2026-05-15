@@ -1,0 +1,44 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Auretto",
+    "theme_author": "DIOS / Cowork",
+    "theme_version": "1.1.0",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "Identidad",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "image_picker", "id": "share_image", "label": "Imagen para compartir (og:image)" }
+    ]
+  },
+  {
+    "name": "Colores",
+    "settings": [
+      { "type": "color", "id": "color_marfil",    "label": "Marfil (fondo)",            "default": "#FBF5EA" },
+      { "type": "color", "id": "color_arena",     "label": "Arena (secundario)",        "default": "#E8CCAA" },
+      { "type": "color", "id": "color_caramelo",  "label": "Caramelo (accent)",         "default": "#C29671" },
+      { "type": "color", "id": "color_avellana",  "label": "Avellana (texto sutil)",    "default": "#9B6839" },
+      { "type": "color", "id": "color_cacao",     "label": "Cacao (primario)",          "default": "#7E4128" },
+      { "type": "color", "id": "color_chocolate", "label": "Chocolate (texto / dark)",  "default": "#624229" }
+    ]
+  },
+  {
+    "name": "Footer",
+    "settings": [
+      { "type": "text", "id": "footer_wordmark", "label": "Wordmark", "default": "Auretto" },
+      { "type": "textarea", "id": "footer_tagline", "label": "Tagline", "default": "Cremas de pistacho premium para tus mejores recetas." },
+      { "type": "url", "id": "instagram_url", "label": "Instagram URL", "default": "https://instagram.com/auretto" },
+      { "type": "url", "id": "tiktok_url", "label": "TikTok URL", "default": "https://tiktok.com/@auretto" }
+    ]
+  },
+  {
+    "name": "Tipografias",
+    "settings": [
+      { "type": "font_picker", "id": "type_header_font", "label": "Titulos", "default": "cormorant_garamond_n4" },
+      { "type": "font_picker", "id": "type_body_font",   "label": "Body",    "default": "inter_n4" }
+    ]
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "bg_position": "center right",
+        "eyebrow": "PASTA DI PISTACCHIO - DESDE MAR DEL PLATA",
+        "title_pre": "Autentico",
+        "title_script": "sapore",
+        "title_post": "italiano",
+        "subtitle": "Crema artesanal de textura sedosa. Hecha para quienes buscan algo extraordinario en cada receta.",
+        "cta_primary_text": "Descubrir la coleccion",
+        "cta_primary_link": "/collections/all",
+        "cta_secondary_text": "Explorar recetas",
+        "cta_secondary_link": "/blogs/recetas",
+        "show_stars": true,
+        "rating_text": "100% NATURAL"
+      }
+    },
+    "features": {
+      "type": "features-row",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "✓", "text": "100% Natural" } },
+        "f2": { "type": "feature", "settings": { "icon": "✓", "text": "Sin Conservantes" } },
+        "f3": { "type": "feature", "settings": { "icon": "✓", "text": "Artesanal" } },
+        "f4": { "type": "feature", "settings": { "icon": "✓", "text": "Envio gratis +$75.000" } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"]
+    },
+    "three-ways": {
+      "type": "three-ways",
+      "settings": {
+        "eyebrow": "VERSATILIDAD",
+        "heading": "Tres formas de disfrutarla"
+      },
+      "blocks": {
+        "w1": { "type": "way", "settings": { "fallback_image": "howto-untar.jpg",    "number": "01", "title": "Untar",   "subtitle": "Tostadas, pancakes y waffles" } },
+        "w2": { "type": "way", "settings": { "fallback_image": "howto-rellenar.jpg", "number": "02", "title": "Rellenar", "subtitle": "Cookies, croissants y rolls" } },
+        "w3": { "type": "way", "settings": { "fallback_image": "howto-mezclar.jpg",  "number": "03", "title": "Mezclar",  "subtitle": "Helados, batidos y postres" } }
+      },
+      "block_order": ["w1", "w2", "w3"]
+    },
+    "philosophy": {
+      "type": "philosophy",
+      "settings": {
+        "eyebrow": "NUESTRA FILOSOFIA",
+        "heading": "Los buenos detalles",
+        "subtext": "Cada frasco de Auretto es el resultado de una busqueda obsesiva por el equilibrio perfecto entre cremosidad, intensidad y calidad de ingredientes."
+      },
+      "blocks": {
+        "p1": { "type": "feature", "settings": { "icon": "✦", "title": "Pistacho puro",       "desc": "Sabor intenso sin rellenos artificiales ni sustitutos." } },
+        "p2": { "type": "feature", "settings": { "icon": "★", "title": "Textura profesional", "desc": "Se integra perfecto en rellenos, bases y coberturas." } },
+        "p3": { "type": "feature", "settings": { "icon": "✓", "title": "100% Natural",        "desc": "Sin conservantes, sin aditivos. Solo lo esencial." } },
+        "p4": { "type": "feature", "settings": { "icon": "♛", "title": "Calidad artesanal",   "desc": "Elaborada en pequenos lotes en Mar del Plata." } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"]
+    },
+    "promotions": {
+      "type": "promotions",
+      "settings": {
+        "eyebrow": "PROMOCIONES",
+        "heading": "Nuestras promociones y combos",
+        "view_all_text": "VER TODOS LOS COMBOS",
+        "view_all_link": "/collections/all"
+      },
+      "blocks": {
+        "c1": { "type": "combo", "settings": { "title": "Combo Pistacho Experience",       "item1": "Pistacho 450g", "item2": "Dubai 200g",          "price": "$69.000" } },
+        "c2": { "type": "combo", "settings": { "title": "Combo Premium Dubai",             "item1": "Dubai 450g",    "item2": "Pistacho 200g",       "price": "$69.000" } },
+        "c3": { "type": "combo", "settings": { "title": "Combo Pistacho + Avellana",       "item1": "Pistacho 450g", "item2": "Avellanas 200g",      "price": "$69.000" } },
+        "c4": { "type": "combo", "settings": { "title": "Combo Pistacho + Dulce de Leche", "item1": "Pistacho 450g", "item2": "Dulce de leche 450g", "price": "$69.000" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"]
+    },
+    "recipes": {
+      "type": "recipes",
+      "settings": {
+        "eyebrow": "INSPIRACION",
+        "heading": "Recetas con Auretto",
+        "view_all_text": "VER TODAS",
+        "view_all_link": "/blogs/recetas"
+      },
+      "blocks": {
+        "t1": { "type": "tab", "settings": { "label": "Todas",       "tag": "todas" } },
+        "t2": { "type": "tab", "settings": { "label": "Desayunos",   "tag": "desayunos" } },
+        "t3": { "type": "tab", "settings": { "label": "Postres",     "tag": "postres" } },
+        "t4": { "type": "tab", "settings": { "label": "Helados",     "tag": "helados" } },
+        "t5": { "type": "tab", "settings": { "label": "Dubai style", "tag": "dubai-style" } },
+        "r1": { "type": "recipe", "settings": { "fallback_image": "recipe-tostadas.jpg",   "category": "Desayunos", "title": "Tostadas premium con Auretto Pistacho y frutas", "time": "10-15 min", "difficulty": "Facil" } },
+        "r2": { "type": "recipe", "settings": { "fallback_image": "recipe-yogur.jpg",      "category": "Desayunos", "title": "Yogur griego con pistacho, miel y granola",      "time": "10-15 min", "difficulty": "Facil" } },
+        "r3": { "type": "recipe", "settings": { "fallback_image": "recipe-pancakes.jpg",   "category": "Desayunos", "title": "Pancakes con corazon de pistacho",               "time": "20-30 min", "difficulty": "Media" } },
+        "r4": { "type": "recipe", "settings": { "fallback_image": "recipe-cookies.jpg",    "category": "Postres",   "title": "Cookies rellenas de Auretto Pistacho",           "time": "45+ min",   "difficulty": "Media" } },
+        "r5": { "type": "recipe", "settings": { "fallback_image": "recipe-brownies.jpg",   "category": "Postres",   "title": "Brownies con swirl de pistacho",                 "time": "45+ min",   "difficulty": "Media" } },
+        "r6": { "type": "recipe", "settings": { "fallback_image": "recipe-cheesecake.jpg", "category": "Postres",   "title": "Cheesecake en vasitos (sin horno)",              "time": "20-30 min", "difficulty": "Facil" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4", "t5", "r1", "r2", "r3", "r4", "r5", "r6"]
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "eyebrow": "TESTIMONIOS",
+        "heading": "Lo que dicen nuestros clientes",
+        "show_assurances": true
+      },
+      "blocks": {
+        "tm1": { "type": "testimonial", "settings": { "quote": "La uso en mi cafeteria. Mis clientes la aman. Nivel cafeteria.",           "author": "Sofia M.",     "location": "Buenos Aires" } },
+        "tm2": { "type": "testimonial", "settings": { "quote": "Probe muchas cremas de pistacho. Esta es la mejor. Mis clientes la aman.", "author": "Martin R.",    "location": "Rosario" } },
+        "tm3": { "type": "testimonial", "settings": { "quote": "Sabor intenso, textura perfecta, super cremosa.",                          "author": "Valentina G.", "location": "Cordoba" } }
+      },
+      "block_order": ["tm1", "tm2", "tm3"]
+    },
+    "wholesale": {
+      "type": "wholesale",
+      "settings": {
+        "eyebrow": "PARA NEGOCIOS",
+        "heading": "",
+        "text": "Ofrecemos precios especiales por volumen para tu negocio. Lleva la calidad Auretto a tus clientes.",
+        "cta_text": "Pedidos mayoristas",
+        "cta_link": "/pages/contacto"
+      }
+    }
+  },
+  "order": ["hero", "features", "three-ways", "philosophy", "promotions", "recipes", "testimonials", "wholesale"]
+}

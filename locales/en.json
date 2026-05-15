@@ -1,0 +1,20 @@
+{
+  "general": {
+    "search": { "search": "Search" },
+    "meta": { "tags": "Tagged \"{{ tags }}\"", "page": "Page {{ page }}" },
+    "breadcrumb": { "home": "Home" }
+  },
+  "accessibility": { "skip_to_text": "Skip to content" },
+  "sections": { "cart": { "title": "Cart" } },
+  "customer": { "account": { "title": "Account" } },
+  "products": { "product": { "add_to_cart": "Add to cart" } },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "summary": "Order summary",
+    "checkout": "Check out",
+    "continue_shopping": "Continue shopping"
+  },
+  "collection": { "empty": "No products in this collection yet." },
+  "newsletter": { "email_placeholder": "you@email.com", "success": "Thanks! You are subscribed.", "subscribe": "Subscribe" }
+}

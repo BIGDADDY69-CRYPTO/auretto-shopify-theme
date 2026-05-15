@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#7E4128">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&family=Inter:wght@400;500;600;700&display=swap">
+
+    <title>{{ page_title }}{% unless page_title contains shop.name %} - {{ shop.name }}{% endunless %}</title>
+    {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+
+    {{ content_for_header }}
+
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+  </head>
+
+  <body class="template-{{ template | replace: '.', '-' | handleize }}">
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+
+    <main id="main" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'newsletter' %}
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <div class="site-footer__brand-row">
+              <img src="{{ 'logo-auretto.png' | asset_url }}" alt="{{ shop.name }}" width="50" height="50">
+              <span class="site-footer__wordmark">Auretto</span>
+            </div>
+            <p class="site-footer__tagline">Cremas de pistacho premium para tus mejores recetas.</p>
+            <div class="site-footer__social">
+              <a href="https://instagram.com/auretto" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
+              <a href="https://tiktok.com/@auretto" aria-label="TikTok" target="_blank" rel="noopener">TT</a>
+            </div>
+          </div>
+          <div class="site-footer__col">
+            <h4 class="site-footer__heading">TIENDA</h4>
+            <ul class="site-footer__list">
+              <li><a href="/collections/all">Ver todo</a></li>
+            </ul>
+          </div>
+          <div class="site-footer__col">
+            <h4 class="site-footer__heading">RECETAS</h4>
+            <ul class="site-footer__list">
+              <li><a href="/blogs/recetas">Todas las recetas</a></li>
+            </ul>
+          </div>
+          <div class="site-footer__col">
+            <h4 class="site-footer__heading">AYUDA</h4>
+            <ul class="site-footer__list">
+              <li><a href="/pages/contacto">Contacto</a></li>
+              <li><a href="/pages/faq">Preguntas frecuentes</a></li>
+            </ul>
+          </div>
+          <div class="site-footer__col">
+            <h4 class="site-footer__heading">LEGAL</h4>
+            <ul class="site-footer__list">
+              <li><a href="/policies/privacy-policy">Privacidad</a></li>
+              <li><a href="/policies/terms-of-service">Terminos</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <small>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}.</small>
+        </div>
+      </div>
+    </footer>
+
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+  </body>
+</html>
